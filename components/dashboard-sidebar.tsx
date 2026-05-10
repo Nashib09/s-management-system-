@@ -132,12 +132,12 @@ export default function DashboardSidebar({
   const activeRoutes = routes[role] || [];
 
   const config = {
-    ADMIN: {
-      bg: 'bg-indigo-950',
-      text: 'text-indigo-100',
-      hover: 'hover:bg-indigo-900',
-      active: 'bg-indigo-800',
-    },
+   ADMIN: {
+  bg: 'bg-black',
+  text: 'text-indigo-100',
+  hover: 'hover:bg-zinc-900', // A dark grey/black hover provides better visual feedback than pure black
+  active: 'bg-zinc-800',
+},
     FACULTY: {
       bg: 'bg-emerald-950',
       text: 'text-emerald-100',
@@ -145,7 +145,7 @@ export default function DashboardSidebar({
       active: 'bg-emerald-800',
     },
     STUDENT: {
-      bg: 'bg-blue-950',
+      bg: 'bg-blue-500',
       text: 'text-blue-100',
       hover: 'hover:bg-blue-900',
       active: 'bg-blue-800',

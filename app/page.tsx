@@ -32,9 +32,8 @@ export default function LandingPage() {
       <main className='max-w-7xl mx-auto px-8 py-20'>
         <div className='text-center mb-16'>
           <h1 className='text-5xl md:text-6xl font-extrabold text-slate-900 mb-6'>
-            Smart Management for <br />
-            <span className='text-indigo-600'>Modern Colleges</span>
-          </h1>
+            Smart Management</h1> <br/>
+  
           <p className='text-lg text-slate-800 font-medium max-w-2xl mx-auto'>
             A comprehensive ERP solution to streamline attendance, library
             assets, real-time communication, and academic performance tracking.

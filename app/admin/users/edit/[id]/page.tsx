@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { useRouter, useParams } from 'next/navigation';
-import { updateUser, getClasses } from '@/actions/admin';
+import { updateUser, getClasses,deleteUser } from '@/actions/admin';
 import ClassMultiSelect from '@/components/ClassMultiSelect';
 import CustomToast from '@/components/CustomToast';
 
@@ -14,6 +14,7 @@ export default function EditUserPage() {
 
   const [classes, setClasses] = useState<any[]>([]);
   const [loading, setLoading] = useState(false);
+  const [deleting, setDeleting] = useState(false);
   const [fetching, setFetching] = useState(true);
   const [toast, setToast] = useState<{
     message: string;
@@ -89,7 +90,31 @@ export default function EditUserPage() {
       setLoading(false);
     }
   };
+// --- NEW DELETE HANDLER ---
+  const handleDelete = async () => {
+    if (!confirm(`Are you sure you want to delete ${formData.name}? This action cannot be undone.`)) {
+      return;
+    }
 
+    setDeleting(true);
+    try {
+      await deleteUser(userId);
+      setToast({
+        message: 'User deleted successfully',
+        type: 'success',
+        isVisible: true,
+      });
+      setTimeout(() => router.push('/admin/users'), 1500);
+    } catch (error) {
+      console.error(error);
+      setToast({
+        message: 'Failed to delete user',
+        type: 'error',
+        isVisible: true,
+      });
+      setDeleting(false);
+    }
+  };
   if (fetching)
     return (
       <div className='p-10 text-center font-bold text-slate-900'>
@@ -105,9 +130,19 @@ export default function EditUserPage() {
         isVisible={toast.isVisible}
         onClose={() => setToast({ ...toast, isVisible: false })}
       />
+      <div className='flex justify-between items-center mb-6'>
       <h1 className='text-2xl font-bold text-slate-950 mb-6'>
         Edit User: {formData.name}
       </h1>
+      <button
+          type='button'
+          onClick={handleDelete}
+          disabled={deleting || loading}
+          className='text-red-600 hover:bg-red-50 px-3 py-1.5 rounded-lg border border-red-200 text-sm font-semibold transition-colors disabled:opacity-50'
+        >
+          {deleting ? 'Deleting...' : 'Delete User'}
+        </button>
+    </div>
       <form onSubmit={handleSubmit} className='space-y-4'>
         <div className='grid grid-cols-2 gap-4'>
           <div>

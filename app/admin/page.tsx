@@ -3,6 +3,7 @@ import { Users, BookOpen, Clock, Settings } from 'lucide-react';
 import User from '@/models/user';
 import connectDB from '@/lib/db';
 
+
 export default async function AdminDashboard() {
   await connectDB();
   const userCount = await User.countDocuments();

@@ -6,7 +6,7 @@ import './globals.css';
 import { Providers } from '@/components/Providers';
 
 export const metadata: Metadata = {
-  title: 'College Management System',
+  title: 'Student Management System',
   description: 'Built with Next.js and NextAuth',
 };
 

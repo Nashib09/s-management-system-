@@ -5,13 +5,14 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { GraduationCap } from 'lucide-react';
 import Link from 'next/link';
-
+import { Eye, EyeOff } from 'lucide-react';
 export default function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const router = useRouter();
+  const [showPassword, setShowPassword] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -66,17 +67,32 @@ export default function LoginPage() {
           </div>
 
           <div>
-            <label className='block text-sm font-medium text-slate-900 mb-1'>
-              Password
-            </label>
-            <input
-              type='password'
-              required
-              className='w-full px-4 py-2 border border-slate-300 text-slate-900 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none transition-all placeholder:text-slate-500'
-              placeholder='••••••••'
-              onChange={(e) => setPassword(e.target.value)}
-            />
-          </div>
+    <label className="block text-sm font-medium text-slate-900 mb-1">
+      Password
+    </label>
+    <div className="relative">
+      <input
+        type={showPassword ? 'text' : 'password'} // Toggle type
+        required
+        className="w-full px-4 py-2 border border-slate-300 text-slate-900 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none transition-all placeholder:text-slate-500 pr-12" // Added padding-right for icon
+        placeholder="••••••••"
+        onChange={(e) => setPassword(e.target.value)}
+      />
+      
+      {/* Toggle Button */}
+      <button
+        type="button"
+        onClick={() => setShowPassword(!showPassword)}
+        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-indigo-600 transition-colors"
+      >
+        {showPassword ? (
+          <EyeOff className="w-5 h-5" />
+        ) : (
+          <Eye className="w-5 h-5" />
+        )}
+      </button>
+    </div>
+  </div>
 
           <button
             type='submit'
